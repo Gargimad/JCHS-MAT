@@ -1,4 +1,4 @@
-const CACHE_NAME = "jchs-tutoring-static-v1";
+const CACHE_NAME = "jchs-tutoring-static-v2";
 const OFFLINE_URL = "/offline.html";
 
 const APP_SHELL = [
@@ -68,8 +68,8 @@ self.addEventListener("fetch", event => {
         return;
     }
 
-    // Navigations always go to the server. If offline, show a neutral offline
-    // page rather than a cached page that might contain stale account data.
+    // Always ask the server for the newest page. Show a neutral offline page
+    // only when the network is unavailable.
     if (request.mode === "navigate") {
         event.respondWith(
             fetch(request).catch(() => caches.match(OFFLINE_URL))
@@ -77,26 +77,35 @@ self.addEventListener("fetch", event => {
         return;
     }
 
-    // Cache-first only for same-origin static assets.
-    const isStaticAsset = /\.(?:css|js|png|jpg|jpeg|webp|svg|ico|woff2?)$/i.test(url.pathname)
+    const isScriptOrStyle = /\\.(?:css|js)$/i.test(url.pathname);
+    const isOtherStaticAsset = /\\.(?:png|jpg|jpeg|webp|svg|ico|woff2?)$/i.test(url.pathname)
         || url.pathname === "/manifest.webmanifest";
 
-    if (!isStaticAsset) return;
+    if (!isScriptOrStyle && !isOtherStaticAsset) return;
 
-    event.respondWith(
-        caches.match(request).then(cached => {
-            const networkUpdate = fetch(request).then(response => {
+    // Scripts and styles use network-first so deployed fixes (including
+    // dashboard navigation fixes) are picked up on the next page load.
+    if (isScriptOrStyle) {
+        event.respondWith(
+            fetch(request).then(response => {
                 if (response && response.ok && response.type === "basic") {
                     const copy = response.clone();
                     caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
                 }
                 return response;
-            }).catch(error => {
-                if (cached) return cached;
-                throw error;
-            });
+            }).catch(() => caches.match(request))
+        );
+        return;
+    }
 
-            return cached || networkUpdate;
-        })
+    // Images, icons, and fonts use cache-first for quick repeat visits.
+    event.respondWith(
+        caches.match(request).then(cached => cached || fetch(request).then(response => {
+            if (response && response.ok && response.type === "basic") {
+                const copy = response.clone();
+                caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
+            }
+            return response;
+        }))
     );
 });

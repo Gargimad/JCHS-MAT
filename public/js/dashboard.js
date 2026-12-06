@@ -63,37 +63,7 @@ function setupNavigation() {
     const findNewTutorLink =
         document.getElementById("findNewTutorNav");
 
-    const sidebar = document.querySelector(".sidebar");
-    const backdrop = document.querySelector(".sidebar-backdrop");
-    const hamburgerButton = document.querySelector(".hamburger-btn");
-
-    function closeMobileNavigation() {
-        const wasOpen = sidebar?.classList.contains("mobile-open");
-        sidebar?.classList.remove("mobile-open");
-        backdrop?.classList.remove("visible");
-        hamburgerButton?.setAttribute("aria-expanded", "false");
-        document.body.classList.remove("navigation-open");
-        if (wasOpen && window.innerWidth <= 700) hamburgerButton?.focus();
-    }
-
-    function toggleMobileNavigation() {
-        if (!sidebar || !backdrop || !hamburgerButton) return;
-
-        const isOpen = sidebar.classList.toggle("mobile-open");
-        backdrop.classList.toggle("visible", isOpen);
-        hamburgerButton.setAttribute("aria-expanded", String(isOpen));
-        document.body.classList.toggle("navigation-open", isOpen);
-        if (isOpen) sidebar.querySelector(".nav-link")?.focus();
-    }
-
-    hamburgerButton?.addEventListener("click", toggleMobileNavigation);
-    backdrop?.addEventListener("click", closeMobileNavigation);
-    document.addEventListener("keydown", event => {
-        if (event.key === "Escape") closeMobileNavigation();
-    });
-    window.addEventListener("resize", () => {
-        if (window.innerWidth > 700) closeMobileNavigation();
-    });
+    // Mobile drawer behavior is handled only by dashboard-mobile.js.
 
     findNewTutorLink?.addEventListener("click", navigateToTutorMatching);
 
@@ -106,7 +76,6 @@ function setupNavigation() {
 
             switchTab(tabId);
             button.closest(".nav-more")?.removeAttribute("open");
-            closeMobileNavigation();
 
         });
 
