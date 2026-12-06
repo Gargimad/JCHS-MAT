@@ -1,51 +1,55 @@
-// Accessible mobile navigation drawer for the dashboard.
+// Single, accessible owner for the mobile dashboard navigation drawer.
 document.addEventListener("DOMContentLoaded", () => {
-    const sidebar = document.querySelector(".sidebar");
+    const sidebar = document.getElementById("dashboard-navigation");
     const hamburger = document.querySelector(".hamburger-btn");
     const backdrop = document.querySelector(".sidebar-backdrop");
 
-    if (!sidebar || !hamburger) return;
+    if (!sidebar || !hamburger || !backdrop) return;
 
     const mobileQuery = window.matchMedia("(max-width: 700px)");
 
-    function openSidebar() {
-        if (!mobileQuery.matches) return;
-        sidebar.classList.add("mobile-open");
-        backdrop?.classList.add("visible");
-        document.body.classList.add("navigation-open");
-        hamburger.setAttribute("aria-expanded", "true");
+    function setDrawerOpen(open) {
+        const shouldOpen = Boolean(open && mobileQuery.matches);
+        sidebar.classList.toggle("mobile-open", shouldOpen);
+        backdrop.classList.toggle("visible", shouldOpen);
+        document.body.classList.toggle("navigation-open", shouldOpen);
+        hamburger.setAttribute("aria-expanded", String(shouldOpen));
+        hamburger.setAttribute(
+            "aria-label",
+            shouldOpen ? "Close navigation" : "Open navigation"
+        );
     }
 
-    function closeSidebar() {
-        sidebar.classList.remove("mobile-open");
-        backdrop?.classList.remove("visible");
-        document.body.classList.remove("navigation-open");
-        hamburger.setAttribute("aria-expanded", "false");
-    }
-
-    hamburger.addEventListener("click", () => {
-        sidebar.classList.contains("mobile-open")
-            ? closeSidebar()
-            : openSidebar();
+    hamburger.addEventListener("click", event => {
+        event.preventDefault();
+        event.stopPropagation();
+        setDrawerOpen(!sidebar.classList.contains("mobile-open"));
     });
 
-    backdrop?.addEventListener("click", closeSidebar);
+    backdrop.addEventListener("click", event => {
+        event.preventDefault();
+        setDrawerOpen(false);
+    });
 
-    // Sidebar navigation is built with .nav-link buttons in this project.
+    // Selecting any navigation item closes the drawer. The main dashboard
+    // script separately handles changing the active tab.
     sidebar.querySelectorAll(".nav-link").forEach(link => {
         link.addEventListener("click", () => {
-            if (mobileQuery.matches) closeSidebar();
+            if (mobileQuery.matches) setDrawerOpen(false);
         });
     });
 
     document.addEventListener("keydown", event => {
         if (event.key === "Escape" && sidebar.classList.contains("mobile-open")) {
-            closeSidebar();
+            setDrawerOpen(false);
             hamburger.focus();
         }
     });
 
     mobileQuery.addEventListener("change", event => {
-        if (!event.matches) closeSidebar();
+        if (!event.matches) setDrawerOpen(false);
     });
+
+    // Start from a known closed state, including after a PWA page restoration.
+    setDrawerOpen(false);
 });

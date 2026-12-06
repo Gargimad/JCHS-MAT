@@ -155,6 +155,14 @@ function renderRequests(requests, tutorView, containerId) {
     const container = document.getElementById(containerId);
     if (!container) return;
 
+    // The dashboard is an action-focused overview: only show requests that
+    // still need attention. Accepted/declined requests remain available in
+    // the full Requests tab for history.
+    if (containerId === "tutorRequests" || containerId === "tuteeRequests") {
+        requests = (requests || []).filter(request =>
+            String(request.status || "pending").toLowerCase() === "pending"
+        );
+    }
 
     if (!requests || requests.length === 0) {
 

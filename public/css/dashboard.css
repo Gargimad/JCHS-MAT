@@ -2002,3 +2002,480 @@ a {
 @media (display-mode: standalone) {
     body { overscroll-behavior-y: contain; }
 }
+
+
+/* ============================================================
+   CLEAN, CALM DASHBOARD REFRESH
+   Warm neutral canvas, restrained purple accents, no photo layer.
+   ============================================================ */
+
+body {
+    background: #f7f5f0 !important;
+    background-image: none !important;
+    color: #292735;
+}
+
+.dashboard-main {
+    max-width: 1600px;
+    padding: 32px clamp(20px, 3vw, 48px) 56px;
+    background: transparent;
+}
+
+.dashboard-header {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    margin-bottom: 26px;
+}
+
+.dashboard-header h1,
+.page-heading h2,
+.section-heading h2 {
+    color: #292735;
+}
+
+.dashboard-eyebrow,
+.eyebrow {
+    color: #80658f;
+    letter-spacing: .12em;
+    font-size: .72rem;
+    font-weight: 700;
+}
+
+.dashboard-steps {
+    display: none !important;
+}
+
+.dashboard-section,
+.tutor-quick-actions,
+.tutor-tutees-section,
+.tutor-stat-card,
+.dashboard-hero,
+.profile-card,
+.hours-card {
+    background: #fffefa;
+    border: 1px solid #ece7df;
+    border-radius: 20px;
+    box-shadow: 0 5px 18px rgba(53, 43, 64, .045);
+}
+
+.dashboard-section {
+    padding: 24px;
+    margin-bottom: 22px;
+}
+
+.tutor-overview {
+    gap: 20px;
+}
+
+.tutor-overview-stats {
+    gap: 14px;
+}
+
+.tutor-stat-card {
+    padding: 22px;
+    box-shadow: none;
+}
+
+.tutor-stat-card:first-child {
+    background: #f3e7f2;
+    border-color: #ead7e8;
+}
+
+.tutor-stat-card:nth-child(2) {
+    background: #e9effb;
+    border-color: #dce5f6;
+}
+
+.tutor-stat-number {
+    color: #60416f;
+}
+
+.tutor-quick-actions,
+.tutor-tutees-section {
+    padding: 24px;
+    box-shadow: 0 5px 18px rgba(53, 43, 64, .045);
+}
+
+.tutor-action-grid {
+    gap: 12px;
+}
+
+.tutor-action-card {
+    min-height: 132px;
+    padding: 18px;
+    border: 1px solid #e9e3ed;
+    border-radius: 16px;
+    background: #f7f1f8;
+    box-shadow: none;
+    text-align: left;
+    transition: transform .18s ease, border-color .18s ease, background .18s ease;
+}
+
+.tutor-action-card:nth-child(2) { background: #fff2d9; border-color: #f2e5c9; }
+.tutor-action-card:nth-child(3) { background: #eaf1fb; border-color: #dce7f7; }
+.tutor-action-card:nth-child(4) { background: #edf2e4; border-color: #e0e8d4; }
+
+.tutor-action-card:hover {
+    transform: translateY(-2px);
+    border-color: #c7afd0;
+}
+
+.tutor-action-icon {
+    color: #674875;
+    background: rgba(255,255,255,.72);
+    border-radius: 12px;
+}
+
+.request-card,
+.request-card-compact,
+.session-card,
+.tutor-card,
+.match-card {
+    border: 1px solid #ece7df;
+    border-radius: 16px;
+    box-shadow: none;
+    background: #fffefa;
+}
+
+.btn-primary {
+    background: #684779;
+    border-color: #684779;
+    border-radius: 12px;
+}
+
+.btn-primary:hover {
+    background: #563765;
+    border-color: #563765;
+}
+
+.btn-secondary,
+.text-button {
+    border-radius: 12px;
+}
+
+.form-input,
+.form-select,
+textarea,
+input,
+select {
+    border-radius: 12px;
+}
+
+.empty-state,
+.loading-state {
+    border: 1px dashed #ded6e3;
+    border-radius: 16px;
+    background: #fbf9fc;
+    color: #716a78;
+}
+
+.live-alerts-button {
+    border: 1px solid #e5d9eb;
+    border-radius: 999px;
+    background: #f2e8f4;
+    color: #5e3e6d;
+    padding: 10px 14px;
+    font-weight: 700;
+}
+
+@media (max-width: 700px) {
+    body { background: #f7f5f0 !important; }
+    .dashboard-main {
+        padding: max(18px, env(safe-area-inset-top)) 16px max(30px, env(safe-area-inset-bottom));
+    }
+    .dashboard-header {
+        padding: 0;
+        margin-bottom: 22px;
+        background: transparent;
+    }
+    .dashboard-section,
+    .tutor-quick-actions,
+    .tutor-tutees-section {
+        padding: 18px;
+        margin-bottom: 16px;
+        border-radius: 18px;
+    }
+    .tutor-overview-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .tutor-stat-card {
+        min-height: 112px;
+        padding: 16px;
+    }
+    .tutor-action-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .tutor-action-card {
+        min-height: 120px;
+        padding: 14px;
+    }
+    .header-user {
+        padding: 8px 10px;
+        border-radius: 12px;
+        background: #fffefa;
+        border: 1px solid #ece7df;
+    }
+}
+
+@media (max-width: 390px) {
+    .tutor-action-grid { grid-template-columns: 1fr; }
+}
+
+
+/* Restore the original photo background while keeping the decluttered layout. */
+body {
+    background:
+        linear-gradient(rgba(20, 38, 50, 0.78), rgba(20, 38, 50, 0.78)),
+        url("../images/mathHero.jpg") center / cover fixed no-repeat !important;
+    color: #f8f6fb;
+}
+
+/* Headings and supporting text that sit directly on the photo need light text. */
+.dashboard-header h1,
+.dashboard-header .dashboard-eyebrow,
+.page-heading h2,
+.page-heading > p:not(.eyebrow) {
+    color: #fff !important;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, .42);
+}
+
+.dashboard-header .dashboard-eyebrow,
+.page-heading .eyebrow {
+    color: #f2d9f4 !important;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, .5);
+}
+
+/* Keep text on the pastel/white cards dark for strong contrast. */
+.dashboard-section,
+.tutor-quick-actions,
+.tutor-tutees-section,
+.tutor-stat-card,
+.dashboard-hero,
+.profile-card,
+.hours-card,
+.request-card,
+.request-card-compact,
+.session-card,
+.tutor-card,
+.match-card {
+    color: #292735;
+}
+
+.dashboard-section h2,
+.tutor-quick-actions h2,
+.tutor-tutees-section h2,
+.tutor-stat-card h2,
+.dashboard-hero h2,
+.profile-card h2,
+.hours-card h2,
+.request-card h2,
+.request-card-compact h2,
+.session-card h2,
+.tutor-card h2,
+.match-card h2 {
+    color: #292735;
+}
+
+.dashboard-section .eyebrow,
+.tutor-quick-actions .eyebrow,
+.tutor-tutees-section .eyebrow,
+.tutor-stat-card .eyebrow,
+.dashboard-hero .eyebrow,
+.profile-card .eyebrow,
+.hours-card .eyebrow {
+    color: #674875;
+    text-shadow: none;
+}
+
+@media (max-width: 700px) {
+    body {
+        background-attachment: scroll !important;
+    }
+}
+
+
+/* FINAL BACKGROUND RESTORE: preserve the original Math Hero photo on every dashboard size.
+   This is deliberately last so no earlier clean-dashboard/mobile rule can replace it. */
+html,
+body {
+    background-color: #142632 !important;
+}
+body {
+    min-height: 100vh;
+    background-image:
+        linear-gradient(rgba(20, 38, 50, 0.78), rgba(20, 38, 50, 0.78)),
+        url("/images/mathHero.jpg") !important;
+    background-position: center center !important;
+    background-size: cover !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important;
+    color: #f8f6fb;
+}
+@media (max-width: 700px) {
+    body {
+        background-attachment: scroll !important;
+    }
+}
+
+
+/* Mobile navigation reliability: keep the drawer and tap targets above page content. */
+@media (max-width: 700px) {
+    .sidebar {
+        z-index: 1200;
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .sidebar-backdrop {
+        z-index: 1190;
+        touch-action: manipulation;
+    }
+
+    .hamburger-btn {
+        position: relative;
+        z-index: 1180;
+        cursor: pointer;
+        touch-action: manipulation;
+        pointer-events: auto;
+    }
+
+    body.navigation-open {
+        overflow: hidden;
+        touch-action: none;
+    }
+}
+
+
+/* ============================================================
+   CHAT — ACCESSIBLE MESSAGE CONTRAST
+   ============================================================ */
+
+.chat-conversation,
+#conversationList {
+    color: #263746;
+}
+
+.chat-messages {
+    padding: 8px 2px 14px;
+}
+
+.chat-message {
+    color: #263746;
+    background: #eee8dc;
+    border: 1px solid #ddd3c4;
+    box-shadow: 0 2px 7px rgba(25, 38, 48, 0.06);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.chat-message span {
+    color: #263746;
+    font-weight: 400;
+}
+
+.chat-message.own {
+    color: #263746;
+    background: #e2e9f8;
+    border-color: #cbd6ee;
+}
+
+.chat-message.own span {
+    color: #263746;
+}
+
+.chat-message small {
+    color: #536273;
+    font-size: 0.76rem;
+}
+
+.chat-form .request-note-label,
+.chat-form label {
+    color: #263746;
+    font-weight: 700;
+}
+
+.chat-form .request-note,
+#chatMessageInput {
+    color: #263746;
+    background: #ffffff;
+    border: 1px solid #c9c2b7;
+}
+
+.chat-form .request-note::placeholder,
+#chatMessageInput::placeholder {
+    color: #687684;
+    opacity: 1;
+}
+
+.chat-form .request-note:focus,
+#chatMessageInput:focus {
+    outline: 3px solid rgba(93, 43, 109, 0.18);
+    border-color: #5d2b6d;
+}
+
+/* Keep chat cards readable against the dashboard background. */
+#conversationList .request-card {
+    color: #263746;
+    background: #f2edf7;
+    border: 1px solid #ded2e8;
+}
+#conversationList .request-card strong,
+#conversationList .request-card span {
+    color: #263746;
+}
+
+/* Current tutor summary on the tutee dashboard. */
+.current-tutor-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 22px;
+    margin: 0 0 22px;
+    border: 1px solid #d7c8e3;
+    border-radius: 16px;
+    background: #f0e9f5;
+    color: #34233f;
+    box-shadow: 0 8px 22px rgba(14, 30, 42, 0.12);
+}
+
+.current-tutor-summary .eyebrow {
+    color: #62466e;
+    margin-bottom: 5px;
+}
+
+.current-tutor-summary h2 {
+    color: #34233f;
+    font-size: 1.2rem;
+    margin: 0;
+}
+
+.current-tutor-summary p {
+    color: #51445a;
+    margin-top: 4px;
+}
+
+.current-tutor-summary strong {
+    color: #34233f;
+}
+
+.current-tutor-summary .current-tutor-avatar {
+    display: grid;
+    place-items: center;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background: #5d2b6d;
+    color: #ffffff;
+    font-family: "Rowdies", sans-serif;
+    font-size: 1.1rem;
+}
+
+@media (max-width: 700px) {
+    .current-tutor-summary {
+        align-items: flex-start;
+        padding: 16px;
+    }
+}

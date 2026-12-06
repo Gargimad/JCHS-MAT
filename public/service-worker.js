@@ -1,4 +1,4 @@
-const CACHE_NAME = "jchs-tutoring-static-v2";
+const CACHE_NAME = "jchs-tutoring-static-v4";
 const OFFLINE_URL = "/offline.html";
 
 const APP_SHELL = [
@@ -16,6 +16,7 @@ const APP_SHELL = [
     "/js/dashboard-mobile.js",
     "/js/dashboard-matches.js",
     "/js/dashboard-chat.js",
+    "/js/dashboard-live.js",
     "/js/dashboard-requests.js",
     "/js/dashboard-scheduling.js",
     "/js/dashboard-sessions.js",
@@ -68,8 +69,8 @@ self.addEventListener("fetch", event => {
         return;
     }
 
-    // Always ask the server for the newest page. Show a neutral offline page
-    // only when the network is unavailable.
+    // Navigations always go to the server. If offline, show a neutral offline
+    // page rather than a cached page that might contain stale account data.
     if (request.mode === "navigate") {
         event.respondWith(
             fetch(request).catch(() => caches.match(OFFLINE_URL))
@@ -77,35 +78,46 @@ self.addEventListener("fetch", event => {
         return;
     }
 
-    const isScriptOrStyle = /\\.(?:css|js)$/i.test(url.pathname);
-    const isOtherStaticAsset = /\\.(?:png|jpg|jpeg|webp|svg|ico|woff2?)$/i.test(url.pathname)
+    // Cache-first only for same-origin static assets.
+    const isStaticAsset = /\.(?:css|js|png|jpg|jpeg|webp|svg|ico|woff2?)$/i.test(url.pathname)
         || url.pathname === "/manifest.webmanifest";
 
-    if (!isScriptOrStyle && !isOtherStaticAsset) return;
+    if (!isStaticAsset) return;
 
-    // Scripts and styles use network-first so deployed fixes (including
-    // dashboard navigation fixes) are picked up on the next page load.
-    if (isScriptOrStyle) {
-        event.respondWith(
-            fetch(request).then(response => {
+    event.respondWith(
+        caches.match(request).then(cached => {
+            const networkUpdate = fetch(request).then(response => {
                 if (response && response.ok && response.type === "basic") {
                     const copy = response.clone();
                     caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
                 }
                 return response;
-            }).catch(() => caches.match(request))
-        );
-        return;
-    }
+            }).catch(error => {
+                if (cached) return cached;
+                throw error;
+            });
 
-    // Images, icons, and fonts use cache-first for quick repeat visits.
-    event.respondWith(
-        caches.match(request).then(cached => cached || fetch(request).then(response => {
-            if (response && response.ok && response.type === "basic") {
-                const copy = response.clone();
-                caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
+            return cached || networkUpdate;
+        })
+    );
+});
+
+
+// Open the relevant dashboard when a user taps an in-app browser notification.
+self.addEventListener("notificationclick", event => {
+    event.notification.close();
+    const targetUrl = event.notification.data && event.notification.data.url
+        ? event.notification.data.url
+        : "/";
+    event.waitUntil(
+        clients.matchAll({ type: "window", includeUncontrolled: true }).then(windowClients => {
+            for (const client of windowClients) {
+                if ("focus" in client) {
+                    client.navigate(targetUrl);
+                    return client.focus();
+                }
             }
-            return response;
-        }))
+            return clients.openWindow(targetUrl);
+        })
     );
 });

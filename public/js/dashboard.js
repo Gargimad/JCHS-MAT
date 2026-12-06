@@ -63,7 +63,18 @@ function setupNavigation() {
     const findNewTutorLink =
         document.getElementById("findNewTutorNav");
 
-    // Mobile drawer behavior is handled only by dashboard-mobile.js.
+    const sidebar = document.querySelector(".sidebar");
+    const backdrop = document.querySelector(".sidebar-backdrop");
+    const hamburgerButton = document.querySelector(".hamburger-btn");
+
+    // dashboard-mobile.js is the single owner of opening/closing the drawer.
+    // Keep this helper so tab navigation can close the drawer after selection.
+    function closeMobileNavigation() {
+        sidebar?.classList.remove("mobile-open");
+        backdrop?.classList.remove("visible");
+        hamburgerButton?.setAttribute("aria-expanded", "false");
+        document.body.classList.remove("navigation-open");
+    }
 
     findNewTutorLink?.addEventListener("click", navigateToTutorMatching);
 
@@ -76,6 +87,7 @@ function setupNavigation() {
 
             switchTab(tabId);
             button.closest(".nav-more")?.removeAttribute("open");
+            closeMobileNavigation();
 
         });
 
@@ -326,7 +338,16 @@ async function loadCurrentTutor({ openScheduling = false } = {}) {
 
     const name = document.getElementById("currentTutorName");
     const studentId = document.getElementById("currentTutorStudentId");
-    if (!name || !studentId) return;
+    const dashboardName = document.getElementById("dashboardCurrentTutorName");
+    const dashboardSubject = document.getElementById("dashboardCurrentTutorSubject");
+
+    // The profile page and tutee dashboard may each display the same tutor.
+    if (!name && !studentId && !dashboardName && !dashboardSubject) return;
+
+    const setTutorName = value => {
+        if (name) name.textContent = value;
+        if (dashboardName) dashboardName.textContent = value;
+    };
 
     try {
         const response = await fetch(
@@ -339,8 +360,10 @@ async function loadCurrentTutor({ openScheduling = false } = {}) {
         }
 
         if (!result.tutor) {
-            name.textContent = "No tutor assigned yet";
-            studentId.textContent = "—";
+            setTutorName("No tutor assigned yet");
+            if (studentId) studentId.textContent = "—";
+            if (dashboardSubject) dashboardSubject.textContent =
+                "Find a tutor to get started with your learning.";
             if (openScheduling) {
                 showAlert(
                     "We couldn't find your tutor assignment. Please choose a tutor before scheduling.",
@@ -350,23 +373,32 @@ async function loadCurrentTutor({ openScheduling = false } = {}) {
             return;
         }
 
-        name.textContent =
+        const tutorName =
             `${result.tutor.first_name || ""} ${result.tutor.last_name || ""}`.trim()
             || "Tutor";
-        studentId.textContent = result.tutor.student_id || "—";
+
+        setTutorName(tutorName);
+        if (studentId) studentId.textContent = result.tutor.student_id || "—";
+        if (dashboardSubject) {
+            dashboardSubject.textContent = result.subjectName
+                ? `Subject: ${result.subjectName}`
+                : "Your assigned tutor";
+        }
 
         if (openScheduling) {
             openRequestModal(
                 result.tutor.id,
-                name.textContent,
+                tutorName,
                 result.subjectId,
                 result.subjectName || "Math"
             );
         }
     } catch (error) {
         console.error("loadCurrentTutor error:", error);
-        name.textContent = error.message || "Unable to load your tutor.";
-        studentId.textContent = "—";
+        setTutorName(error.message || "Unable to load your tutor.");
+        if (studentId) studentId.textContent = "—";
+        if (dashboardSubject) dashboardSubject.textContent =
+            "We couldn't load your tutor details.";
     }
 
 }

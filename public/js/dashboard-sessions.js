@@ -533,25 +533,6 @@ async function generateVerificationQR(sessionId) {
                 padding: 20px;
                 box-sizing: border-box;
             ">
-                <button
-                    type="button"
-                    aria-label="Close QR code window"
-                    onclick="window.close()"
-                    style="
-                        position: fixed;
-                        top: 14px;
-                        right: 14px;
-                        border: 0;
-                        border-radius: 999px;
-                        width: 44px;
-                        height: 44px;
-                        background: #5d2b6d;
-                        color: #fff;
-                        font-size: 28px;
-                        line-height: 1;
-                        cursor: pointer;
-                    "
-                >×</button>
                 <h2>Session Verification</h2>
                 <img
                     src="${result.qrDataUrl}"
@@ -559,19 +540,6 @@ async function generateVerificationQR(sessionId) {
                     style="width: min(320px, 80vw); height: auto;"
                 >
                 <p>Ask an adult facilitator to scan this QR code.</p>
-                <button
-                    type="button"
-                    onclick="window.close()"
-                    style="
-                        border: 0;
-                        border-radius: 999px;
-                        padding: 12px 24px;
-                        background: #5d2b6d;
-                        color: #fff;
-                        font-weight: 700;
-                        cursor: pointer;
-                    "
-                >Close</button>
             </body>
             </html>
         `);

@@ -29,3 +29,6 @@ Login, chat, tutoring requests, scheduling, and session verification still requi
 6. On Android/desktop Chrome or Edge, use the browser's Install option. On iPhone/iPad, open the site in Safari, tap Share, then Add to Home Screen.
 
 After deploying a new service-worker version, a browser may briefly retain the previous cached static assets. Reload the site once or close and reopen the installed app if the update does not appear immediately.
+
+
+See `LIVE-UPDATES-SETUP.md` for foreground live request updates and the security requirements for true background Web Push.

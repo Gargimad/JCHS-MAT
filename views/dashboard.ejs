@@ -65,17 +65,6 @@
                 </div>
             </div>
 
-            <div class="header-user">
-                <div class="header-user-name">
-                    <%= profile.first_name %>
-                    <%= profile.last_name %>
-                </div>
-
-                <div class="header-user-role">
-                    <%= profile.role === "tutor" ? "Tutor" : "Tutee" %>
-                </div>
-            </div>
-
         </header>
 
         <div
@@ -114,6 +103,15 @@
             </section>
 
             <% if (profile.role === "tutee") { %>
+
+                <section class="current-tutor-summary" aria-labelledby="dashboardCurrentTutorHeading">
+                    <div>
+                        <h2 id="dashboardCurrentTutorHeading">Current tutor</h2>
+                        <p id="dashboardCurrentTutorName" aria-live="polite">Loading your tutor…</p>
+                        <p id="dashboardCurrentTutorSubject" class="current-tutor-subject"></p>
+                    </div>
+                    <div class="current-tutor-avatar" aria-hidden="true">✦</div>
+                </section>
 
                 <section class="dashboard-steps" aria-label="How tutoring works">
                     <div class="dashboard-step">
@@ -677,6 +675,7 @@
     <script src="/js/dashboard-scheduling.js"></script>
     <script src="/js/dashboard-utils.js"></script>
     <script src="/js/dashboard-chat.js"></script>
+    <script src="/js/dashboard-live.js"></script>
     <script src="/js/dashboard-mobile.js"></script>
 
 </body>
