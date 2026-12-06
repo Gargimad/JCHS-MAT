@@ -1944,3 +1944,61 @@ a {
         min-height: 0;
     }
 }
+
+
+/* PWA / mobile app polish */
+@media (max-width: 700px) {
+    body {
+        min-height: 100vh;
+        min-height: 100dvh;
+        background-attachment: scroll;
+    }
+
+    .dashboard-main {
+        margin-left: 0;
+        padding:
+            max(16px, env(safe-area-inset-top))
+            14px
+            max(28px, env(safe-area-inset-bottom));
+    }
+
+    .dashboard-header {
+        align-items: flex-start;
+        margin-bottom: 18px;
+        gap: 10px;
+    }
+
+    .dashboard-header h1 {
+        font-size: clamp(1.55rem, 7vw, 2rem);
+        line-height: 1.15;
+    }
+
+    .header-user-name { font-size: .95rem; }
+
+    .dashboard-tab { padding-bottom: 12px; }
+
+    .dashboard-section,
+    .tutor-quick-actions,
+    .tutor-tutees-section,
+    .tutor-overview .dashboard-steps,
+    .tutor-stat-card {
+        border-radius: 16px;
+    }
+
+    .nav-link,
+    .tutor-action-card,
+    button,
+    a {
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .hamburger-btn {
+        min-width: 42px;
+        min-height: 42px;
+        border-radius: 12px;
+    }
+}
+
+@media (display-mode: standalone) {
+    body { overscroll-behavior-y: contain; }
+}

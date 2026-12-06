@@ -1,0 +1,44 @@
+/* Install prompt shared across the JCHS Math Tutoring PWA. */
+.pwa-install-banner {
+    position: fixed;
+    z-index: 2000;
+    right: max(18px, env(safe-area-inset-right));
+    bottom: max(18px, env(safe-area-inset-bottom));
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: min(390px, calc(100vw - 28px));
+    padding: 14px 16px;
+    border: 1px solid #d8d2c5;
+    border-radius: 16px;
+    background: #fffdf8;
+    color: #24364b;
+    box-shadow: 0 14px 38px rgba(9, 28, 43, .22);
+    font: 14px/1.4 Arial, sans-serif;
+}
+.pwa-install-copy { flex: 1; min-width: 0; }
+.pwa-install-copy strong { display: block; color: #153f78; font-size: 15px; }
+.pwa-install-copy span { display: block; margin-top: 2px; color: #4b5563; }
+.pwa-install-action {
+    flex: 0 0 auto;
+    border: 0;
+    border-radius: 10px;
+    padding: 10px 13px;
+    background: #167f83;
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+}
+.pwa-install-dismiss {
+    align-self: flex-start;
+    border: 0;
+    padding: 0 2px;
+    background: transparent;
+    color: #5b6470;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+}
+@media (max-width: 480px) {
+    .pwa-install-banner { right: 10px; bottom: max(10px, env(safe-area-inset-bottom)); width: calc(100vw - 20px); }
+}
